@@ -1,6 +1,5 @@
 import { useState, useRef } from "react"
 import DEWA_PEACE from "~/assets/images/DEWA_PEACE.webp"
-import DEWA_VIDEO_PEACE from "~/assets/video/eurecsan.mp4"
 import ROAD_CONE_1 from "~/assets/images/ROAD_CONE_1.svg"
 import ROAD_CONE_2 from "~/assets/images/ROAD_CONE_2.svg"
 import ROAD_CONE_3 from "~/assets/images/ROAD_CONE_3.svg"
@@ -17,7 +16,6 @@ import { InteractiveBriefcase } from "./components/InteractiveBriefcase"
 import { ExperienceDialogContent } from "./components/ExperienceDialogContent"
 import { InteractiveTrophy } from "./components/InteractiveTrophy"
 import { AchievementDialogContent } from "./components/AchievementDialogContent"
-import { Link } from "react-router"
 import { SiFileDownload } from '@sargamicons/react/fill';
 import { Footer } from "~/components/layout/Footer"
 import { Dialog } from "~/components/ui/Dialog"
@@ -103,25 +101,25 @@ export function About() {
                     <div className="max-w-[clamp(280px,24vw,350px)]  mx-auto -mt-[clamp(9rem,18vw,17rem)]">
                         <img src={DEWA_PEACE} alt="Foto Eurecsan" className="h-full [transform:translateZ(0)]" loading="eager" decoding="async" />
                     </div>
-                    <div className="absolute  w-[clamp(1380px,120vw,1620px)] h-[calc(100%-8rem)] bottom-0 left-1/2 -translate-x-1/2">
+                    <div className="pointer-events-none absolute w-[clamp(1380px,120vw,1620px)] h-[calc(100%-8rem)] bottom-0 left-1/2 -translate-x-1/2">
                         <div className="relative w-full h-full">
-                            <div className="absolute left-0 bottom-1/2 translate-y-1/4  aspect-[272/479] scale-70  md:scale-80">
-                                <img src={ROAD_CONE_1} alt="Road Cone" className="w-full" />
+                            <div className="absolute left-0 bottom-1/2 translate-y-1/4 aspect-[272/479] scale-70 md:scale-80">
+                                <img src={ROAD_CONE_1} alt="Road Cone" decoding="async" className="w-full" />
                             </div>
-                            <div className="absolute left-1/5 -translate-x-1/5 bottom-0 -translate-y-1/3  aspect-[279/183] scale-70  md:scale-80">
-                                <img src={ROAD_CONE_3} alt="Road Cone" className="w-full" />
+                            <div className="absolute left-1/5 -translate-x-1/5 bottom-0 -translate-y-1/3 aspect-[279/183] scale-70 md:scale-80">
+                                <img src={ROAD_CONE_3} alt="Road Cone" decoding="async" className="w-full" />
                             </div>
-                            <div className="absolute right-1/7 -translate-x-1/5 bottom-0 -translate-y-1/4  aspect-[229/270] scale-70  md:scale-80">
-                                <img src={ROAD_CONE_4} alt="Road Cone" className="w-full" />
+                            <div className="absolute right-1/7 -translate-x-1/5 bottom-0 -translate-y-1/4 aspect-[229/270] scale-70 md:scale-80">
+                                <img src={ROAD_CONE_4} alt="Road Cone" decoding="async" className="w-full" />
                             </div>
-                            <div className="absolute right-0 bottom-1/4 -translate-y-1/2  aspect-[291/264] scale-70  md:scale-80">
-                                <img src={ROAD_CONE_2} alt="Road Cone" className="w-full" />
+                            <div className="absolute right-0 bottom-1/4 -translate-y-1/2 aspect-[291/264] scale-70 md:scale-80">
+                                <img src={ROAD_CONE_2} alt="Road Cone" decoding="async" className="w-full" />
                             </div>
                         </div>
                     </div>
                 </section>
                 <div className="flex flex-col sm:flex-row w-full items-center justify-center gap-4 py-4 md:py-24 ">
-                    <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row items-center gap-4 max-w-[36px] " />
+                    <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]  max-w-[42px]" className="flex flex-row items-center gap-4 " />
                     <a
                         href="/CV_EURECSAN.pdf"
                         target="_blank"

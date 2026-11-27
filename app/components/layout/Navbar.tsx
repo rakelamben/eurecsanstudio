@@ -33,7 +33,7 @@ export function Navbar() {
     <>
       <div id="main-navbar" className="fixed inset-x-0 top-0 z-50 w-full will-change-transform">
         <nav
-          className={`${navbarConfig.color} px-8 md:px-12 py-6 mx-auto w-full flex items-center justify-between`}
+          className={`${navbarConfig.color} px-6 md:px-10 py-6 mx-auto w-full flex items-center justify-between`}
         >
           <TransitionLink to="/" aria-label="Go to home page">
             <LogoEurecsan className="h-12 w-auto" />

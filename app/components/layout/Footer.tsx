@@ -38,7 +38,7 @@ export function Footer() {
                             <p className="font-display text-[#1C7A9C] text-[3.5rem] sm:text-[4rem] leading-none">GOT SOMETHING IN MIND?</p>
                         </div>
                         <div className="flex flex-row items-center">
-                            <TransitionLink to="/contact" className="text-[#1C7A9C] font-display text-xl bg-white px-6 rounded-sm py-3 leading-none cursor-pointer outline-2 -outline-offset-6 outline-[#1C7A9C]">
+                            <TransitionLink to="/contact" className="text-[#1C7A9C] font-display text-xl bg-white px-6 rounded-sm py-3 leading-none cursor-pointer">
                                 GET IN TOUCH
                             </TransitionLink>
                             <div className="bg-[#1C7A9C] px-3 py-3 rounded-sm outline-2 -outline-offset-4 outline-white">

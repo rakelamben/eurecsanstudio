@@ -245,28 +245,32 @@ export function Works() {
                                 </tbody>
                             </table>
                         </div>
-                        <div className="w-full col-span-2 flex-2">
+                        <div className="w-full flex-2">
+                            <div className="flex flex-col-reverse sm:flex-col gap-6">
+                                <a
+                                    href={projectOpen?.urlView.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 rounded-sm bg-slate-950 text-white font-display text-lg outline-2 -outline-offset-5 outline-white hover:bg-[#009DD6] transition-colors whitespace-nowrap"
+                                >
+                                    <SiNorthEastEscape className="text-2xl" />
+                                    {projectOpen?.urlView.type == "release" ? (
+                                        "Open Site"
+                                    ) : (
+                                        "Open Prototype"
+                                    )}
+                                </a>
 
-                            <a
-                                href={projectOpen?.urlView.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-full cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 rounded-sm bg-slate-950 text-white font-display text-lg outline-2 -outline-offset-5 outline-white hover:bg-[#009DD6] transition-colors whitespace-nowrap"
-                            >
-                                <SiNorthEastEscape className="text-2xl" />
-                                {projectOpen?.urlView.type == "release" ? (
-                                    "Open Site"
-                                ) : (
-                                    "Open Prototype"
-                                )}
-                            </a>
-
-                            <p className="mt-6 mb-2 font-semibold text-(--brand-black)">Build With</p>
-                            <div className="flex flex-row gap-2 flex-wrap">
-                                {projectOpen?.builtWith.map((item, idx) => (
-                                    <div key={`${item}-${idx}`} className="px-3 py-2 outline-2 -outline-offset-5 outline-white font-medium bg-slate-200 whitespace-nowrap">{item}</div>
-                                ))}
+                                <div>
+                                    <p className="mb-2 text-sm text-(--brand-black)/50 uppercase">Built With</p>
+                                    <div className="flex flex-row gap-2 flex-wrap">
+                                        {projectOpen?.builtWith.map((item, idx) => (
+                                            <div key={`${item}-${idx}`} className="px-3 py-2 outline-2 -outline-offset-5 outline-white font-medium bg-slate-200 whitespace-nowrap">{item}</div>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
+
                         </div>
                     </div>
                 </div>

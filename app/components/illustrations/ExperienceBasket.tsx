@@ -1,8 +1,11 @@
-import { type SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 interface IProps extends SVGProps<SVGSVGElement> { }
 
 export const ExperienceBasket = (props: IProps) => {
+    const uid = useId();
+    const patternId = `${uid}-tie-pattern`;
+    const innerId = `${uid}-tie-pattern-inner`;
     return (
         <svg width="374" height="242" viewBox="0 0 374 242" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" {...props}>
             <path d="M275.802 45.224C273.633 43.4018 273.037 40.3171 274.446 37.8597C276.253 34.7094 278.981 30.1199 282.232 25.1943C288.182 16.179 294.132 2.27788 296.232 3.02923C297.212 3.37982 299.229 4.46668 301.102 5.5264C302.761 6.46553 302.537 8.89006 300.747 9.54741C300.314 9.70634 299.944 9.98703 299.679 10.3642C297.049 14.1037 282.392 35.026 280.482 39.4691C278.382 44.353 284.488 46.4769 287.132 46.9837C292.313 47.9768 297.886 48.4449 301.988 48.6654C305.608 48.8602 308.781 46.4236 309.714 42.9199L314.911 23.3947C315.057 22.8457 315.103 22.275 315.047 21.7097L314.583 17.031C314.405 15.2343 316.311 13.9712 317.897 14.8352C318.572 15.2035 319.013 15.892 319.064 16.66L320.946 44.9353C321.035 46.2791 320.784 47.6238 320.215 48.8446L319.522 50.3328C317.971 53.6628 314.351 55.5084 310.745 54.808L282.166 49.2572C280.832 48.9981 279.586 48.4033 278.545 47.5291L275.802 45.224Z" fillRule="evenodd" clipRule="evenodd" fill="#29799F" />
@@ -36,22 +39,22 @@ export const ExperienceBasket = (props: IProps) => {
             <path d="M321.656 35.3038C321.097 32.5074 317.228 22.2542 315.364 17.4771L313.966 137.021L325.151 179.666L335.638 185.957C334.439 181.483 335.837 173.374 336.686 169.878C333.89 165.684 331.793 139.934 331.094 127.583C330.395 119.893 328.926 104.234 328.647 103.115C328.297 101.717 323.753 55.9269 324.103 52.4315C324.452 48.936 322.355 38.7992 321.656 35.3038Z" fill="#1C7A9C" />
             <path d="M299.635 22.0582C298.516 18.4229 293.343 10.2902 290.896 6.67825C290.896 4.6975 292.993 0.596181 301.382 0.0369103C311.869 -0.662178 322.705 8.77551 321.306 10.8728C320.415 12.2091 320.057 17.1819 319.948 20.9168C319.905 22.3827 318.85 23.6373 317.396 23.8306C310.704 24.7205 300.619 25.2581 299.635 22.0582Z" fill="#84C6DD" />
             <path d="M298.936 29.0122C299.215 27.3344 300.217 23.8855 300.683 22.3708C305.157 23.769 312.801 23.8855 316.063 23.769C316.063 31.8085 320.957 56.2766 321.656 58.7234C322.355 61.1703 326.549 153.45 326.549 159.043V204.833C323.474 207.35 309.422 222.66 302.78 230L280.41 204.833C281.528 200.918 288.1 91.5806 291.246 37.4012C293.692 35.304 298.656 30.69 298.936 29.0122Z" fill="#84C6DD" />
-            <path d="M298.936 29.0122C299.215 27.3344 300.217 23.8855 300.683 22.3708C305.157 23.769 312.801 23.8855 316.063 23.769C316.063 31.8085 320.957 56.2766 321.656 58.7234C322.355 61.1703 326.549 153.45 326.549 159.043V204.833C323.474 207.35 309.422 222.66 302.78 230L280.41 204.833C281.528 200.918 288.1 91.5806 291.246 37.4012C293.692 35.304 298.656 30.69 298.936 29.0122Z" fill="url(#pattern0_660_1542)" fillOpacity="0.34" />
+            <path d="M298.936 29.0122C299.215 27.3344 300.217 23.8855 300.683 22.3708C305.157 23.769 312.801 23.8855 316.063 23.769C316.063 31.8085 320.957 56.2766 321.656 58.7234C322.355 61.1703 326.549 153.45 326.549 159.043V204.833C323.474 207.35 309.422 222.66 302.78 230L280.41 204.833C281.528 200.918 288.1 91.5806 291.246 37.4012C293.692 35.304 298.656 30.69 298.936 29.0122Z" fill={`url(#${patternId})`} fillOpacity="0.34" />
             <defs>
-                <pattern id="pattern0_660_1542" patternUnits="userSpaceOnUse" patternTransform="matrix(87.3664 0 0 35.6718 279.68 20.765)" preserveAspectRatio="none" viewBox="-1.65918 -3.64966 198.56 81.0722" width="1" height="1">
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(-99.28 -121.608)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(0 -162.144)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(99.28 -121.608)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(-99.28 -40.5361)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(0 -81.0722)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(99.28 -40.5361)" />
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(-99.28 40.5361)" />
-                    <g id="pattern0_660_1542_inner">
+                <pattern id={patternId} patternUnits="userSpaceOnUse" patternTransform="matrix(87.3664 0 0 35.6718 279.68 20.765)" preserveAspectRatio="none" viewBox="-1.65918 -3.64966 198.56 81.0722" width="1" height="1">
+                    <use href={`#${innerId}`} transform="translate(-99.28 -121.608)" />
+                    <use href={`#${innerId}`} transform="translate(0 -162.144)" />
+                    <use href={`#${innerId}`} transform="translate(99.28 -121.608)" />
+                    <use href={`#${innerId}`} transform="translate(-99.28 -40.5361)" />
+                    <use href={`#${innerId}`} transform="translate(0 -81.0722)" />
+                    <use href={`#${innerId}`} transform="translate(99.28 -40.5361)" />
+                    <use href={`#${innerId}`} transform="translate(-99.28 40.5361)" />
+                    <g id={innerId}>
                         <path d="M136 0L0 61" fill="none" strokeWidth="8" stroke="white" />
                         <path d="M136 25.0579L0 87.0579" fill="none" strokeWidth="8" stroke="white" />
                         <path d="M136 49.0579L0 111.058" fill="none" strokeWidth="8" stroke="white" />
                     </g>
-                    <use xlinkHref="#pattern0_660_1542_inner" transform="translate(99.28 40.5361)" />
+                    <use href={`#${innerId}`} transform="translate(99.28 40.5361)" />
                 </pattern></defs>
         </svg>
 

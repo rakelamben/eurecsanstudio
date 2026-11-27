@@ -424,12 +424,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
                                                 ref={badgeRef}
                                                 className="z-10 flex flex-col items-center justify-center text-center px-4"
                                             >
-                                                <h2 className="font-display text-3xl sm:text-5xl md:text-6xl text-white tracking-wider uppercase leading-none drop-shadow-md">
+                                                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white tracking-wider uppercase leading-none drop-shadow-md">
                                                     {targetSign.title}
                                                 </h2>
-                                                <p className="font-mono text-xs text-white/80 tracking-widest uppercase mt-0.5">
+                                                {/* <p className="font-mono text-xs text-white/80 tracking-widest uppercase mt-0.5">
                                                     {targetSign.subtitle}
-                                                </p>
+                                                </p> */}
                                             </div>
                                         )}
 
