@@ -19,11 +19,11 @@ export function playHomeReveal(container: HTMLElement, isReady: boolean = true) 
       const roadSign = container.querySelector<HTMLElement>(".hero-road-sign");
       const roadMirror = container.querySelector<HTMLElement>(".hero-road-mirror");
       const roadMirrorGlass = container.querySelector<HTMLElement>(".hero-road-mirror-glass");
-      const textLines = container.querySelectorAll<HTMLElement>(".hero-text-line");
+      const heroBanner = container.querySelectorAll<HTMLElement>(".hero-banner");
       const cloud = container.querySelector<HTMLElement>(".hero-cloud");
 
       if (reduceMotion) {
-        gsap.set([roadSign, roadMirror, roadMirrorGlass, textLines, cloud], {
+        gsap.set([roadSign, roadMirror, roadMirrorGlass, heroBanner, cloud], {
           opacity: 1,
           y: 0,
           yPercent: 0,
@@ -59,10 +59,9 @@ export function playHomeReveal(container: HTMLElement, isReady: boolean = true) 
         });
       }
 
-      if (textLines.length) {
-        gsap.set(textLines, {
-          yPercent: 125,
-          opacity: 0,
+      if (heroBanner.length) {
+        gsap.set(heroBanner, {
+          scale:0
         });
       }
 
@@ -138,14 +137,11 @@ export function playHomeReveal(container: HTMLElement, isReady: boolean = true) 
       }
 
       // (T=0.55s) Masked Staggered Typography Reveal
-      if (textLines.length) {
+      if (heroBanner.length) {
         tl.to(
-          textLines,
+          heroBanner,
           {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.08,
+            scale: 1,
             ease: "power3.out",
           },
           0.55,

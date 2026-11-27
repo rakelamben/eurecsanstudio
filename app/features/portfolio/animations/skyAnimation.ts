@@ -5,7 +5,7 @@ export function animateSky(element: HTMLElement) {
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.to(element, {
-      "--sky-top": "#3b58d7",
+      "--sky-top": "#70b5ff",
       "--sky-bottom": "#a4cef2",
       duration: 12,
       repeat: -1,

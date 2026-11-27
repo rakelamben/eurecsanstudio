@@ -1,8 +1,19 @@
 ﻿import { useLayoutEffect, useRef } from "react";
 import { setupArrowBlink } from "~/features/portfolio/animations/arrowBlink";
 import visualCoderRunText from "~/assets/images/visual-coder-runtext.gif";
+import type { RoadSignPart } from "~/features/portfolio/sections/Hero/components/roadSignTooltips";
 
-export function RoadSignSource() {
+interface RoadSignSourceProps {
+  onHoverPart?: (part: RoadSignPart | null, coords?: { x: number; y: number }) => void;
+  onPointerMove?: (coords: { x: number; y: number }) => void;
+  onClickPart?: (part: RoadSignPart) => void;
+}
+
+export function RoadSignSource({
+  onHoverPart,
+  onPointerMove,
+  onClickPart,
+}: RoadSignSourceProps) {
   const arrowRef = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
@@ -149,6 +160,93 @@ export function RoadSignSource() {
 <circle cx="9.20847" cy="9.20847" r="2.4028" fill="white"/>
 </g>
 </pattern></defs>
+
+      {/* Interactive precision hit-areas matching the 3 signs */}
+      <g
+        onMouseMove={(e) => onPointerMove?.({ x: e.clientX, y: e.clientY })}
+      >
+        <path
+          d="M335.494 211.294C335.494 217.424 330.825 220.694 325.065 218.597L17.089 106.503C11.3288 104.407 6.6593 97.7379 6.6593 91.6081V13.5228C6.6593 7.39301 11.3288 4.12338 17.0889 6.2199L325.065 118.314C330.825 120.41 335.494 127.079 335.494 133.209V211.294Z"
+          fill="transparent"
+          role="link"
+          tabIndex={0}
+          aria-label="Contact Me - go to Contact page"
+          className="cursor-pointer outline-none"
+          onMouseEnter={(e) =>
+            onHoverPart?.("contact-me", { x: e.clientX, y: e.clientY })
+          }
+          onMouseLeave={() => onHoverPart?.(null)}
+          onFocus={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            onHoverPart?.("contact-me", {
+              x: rect.right,
+              y: rect.top + rect.height / 2,
+            });
+          }}
+          onBlur={() => onHoverPart?.(null)}
+          onClick={() => onClickPart?.("contact-me")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onClickPart?.("contact-me");
+            }
+          }}
+        />
+        <path
+          d="M315.565 216V366.802L223.385 507.612L92.179 555.367L0 481.659V330.855L92.179 190.047L223.385 142.293L315.565 216Z"
+          fill="transparent"
+          role="link"
+          tabIndex={0}
+          aria-label="Creative Engineer - go to About Me page"
+          className="cursor-pointer outline-none"
+          onMouseEnter={(e) =>
+            onHoverPart?.("creative-engineer", { x: e.clientX, y: e.clientY })
+          }
+          onMouseLeave={() => onHoverPart?.(null)}
+          onFocus={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            onHoverPart?.("creative-engineer", {
+              x: rect.right,
+              y: rect.top + rect.height / 2,
+            });
+          }}
+          onBlur={() => onHoverPart?.(null)}
+          onClick={() => onClickPart?.("creative-engineer")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onClickPart?.("creative-engineer");
+            }
+          }}
+        />
+        <path
+          d="M233.5 550.37V715.745C233.5 730.457 222.292 746.4 208.468 751.43L53.066 808C42.122 811.98 33.25 804.6 33.25 792.95V623.255C33.25 611.608 42.122 598.938 53.066 594.954L208.468 538.393C219.412 534.409 233.5 535.659 233.5 550.37Z"
+          fill="transparent"
+          role="link"
+          tabIndex={0}
+          aria-label="Visual Coder - go to My Works page"
+          className="cursor-pointer outline-none"
+          onMouseEnter={(e) =>
+            onHoverPart?.("visual-coder", { x: e.clientX, y: e.clientY })
+          }
+          onMouseLeave={() => onHoverPart?.(null)}
+          onFocus={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            onHoverPart?.("visual-coder", {
+              x: rect.right,
+              y: rect.top + rect.height / 2,
+            });
+          }}
+          onBlur={() => onHoverPart?.(null)}
+          onClick={() => onClickPart?.("visual-coder")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onClickPart?.("visual-coder");
+            }
+          }}
+        />
+      </g>
     </svg>
   );
 }

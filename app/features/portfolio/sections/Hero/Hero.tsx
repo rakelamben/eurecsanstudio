@@ -31,19 +31,24 @@ export function Hero() {
       <RoadMirrorGlass className="hero-road-mirror-glass" />
 
       {/* Hero Introduction Typography with Masked Staggered Reveal */}
-      <div className="hidden sm:block absolute top-auto bottom-1/2 translate-y-1/2 left-1/4 -translate-x-[clamp(7rem,5vw,10rem)]  flex flex-col z-20 pointer-events-none">
+      <div className="hero-banner bg-white py-4 px-5 hidden sm:block absolute top-auto bottom-1/2 translate-y-1/2 left-0 md:left-1/4 md:-translate-x-[clamp(7rem,5vw,10rem)]  flex flex-col z-20 pointer-events-none">
+        <div className="absolute left-2 top-2 flex flex-col gap-2 z-10">
+          <div className="w-3 h-3 rounded-full bg-gradient-to-br from-zinc-100 via-zinc-400 to-zinc-700 border border-black shadow-[0_1px_3px_rgba(0,0,0,0.8)] flex items-center justify-center">
+            <div className="w-1 h-1 rounded-full bg-black/60" />
+          </div>
+        </div>
         <div className="overflow-hidden">
-          <span className="hero-text-line block text-white text-[clamp(0.6rem,10vw,1.2rem)] tracking-wider opacity-90">
+          <p className="font-display uppercase block text-black/50 text-[clamp(0.6rem,10vw,1.2rem)]  opacity-90">
             Hi, There,
-          </span>
+          </p>
         </div>
         <div className="overflow-hidden my-0.5">
-          <h1 className="hero-text-line block font-display text-[clamp(2rem,5vw,3rem)] text-[#009DD6] leading-none ">
+          <h1 className="block font-display text-[clamp(2rem,5vw,3rem)] text-[#009DD6] leading-none ">
             Eurecsan <br className="hidden sm:inline" /> Dewantoro
           </h1>
         </div>
         <div className="overflow-hidden">
-          <span className="hero-text-line block text-white text-[clamp(0.6rem,10vw,1.2rem)] tracking-wider opacity-90">
+          <span className="font-display uppercase block text-black/50 text-[clamp(0.6rem,10vw,1.2rem)] tracking-wider opacity-90">
             Here
           </span>
         </div>
