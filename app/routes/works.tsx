@@ -1,4 +1,4 @@
-import { Works } from "~/features/portofolio/sections/Works/Works";
+import { Works } from "~/features/portfolio/sections/Works/Works";
 import type { Route } from "./+types/works";
 import type { RouteHandle } from "~/types/RouteTypes";
 

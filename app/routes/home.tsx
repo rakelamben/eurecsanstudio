@@ -1,7 +1,6 @@
 import type { Route } from "./+types/home";
-import { Hero } from "~/features/portofolio/sections/Hero/Hero";
+import { Hero } from "~/features/portfolio/sections/Hero/Hero";
 import type { RouteHandle } from "~/types/RouteTypes";
-import { LOGO_EURECSAN } from "~/assets/logos/LOGO_EURECSAN";
 
 export function meta({}: Route.MetaArgs) {
   return [

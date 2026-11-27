@@ -6,9 +6,9 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-import { Navbar } from "./componets/layout/Navbar";
-import { PageTransition } from "./transition/PageTransition";
-import { GsapScrollSmoother } from "./componets/layout/ScrollSmoother";
+import { Navbar } from "~/components/layout/Navbar";
+import { PageTransition } from "~/components/layout/PageTransition";
+import { GsapScrollSmoother } from "~/components/layout/GsapScrollSmoother";
 
 import type { Route } from "./+types/root";
 import "./app.css";
