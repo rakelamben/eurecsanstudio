@@ -106,7 +106,7 @@ export function FeedbackToast({
 
   return (
     <aside
-      aria-label="Notifikasi Feedback"
+      aria-label="Feedback notification"
       className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex justify-center w-full px-4"
     >
       <div
@@ -167,7 +167,7 @@ export function FeedbackToast({
             type="button"
             onClick={handleDismiss}
             className="text-neutral-500 hover:text-black cursor-pointer font-bold text-base flex items-center justify-center transition-colors p-0.5"
-            aria-label="Tutup notifikasi"
+            aria-label="Close notification"
           >
             <SiClose />
           </button>

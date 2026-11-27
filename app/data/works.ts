@@ -22,7 +22,7 @@ export const eurecsanWorks: EurecsanWorksProps[] = [
         id: "exp-2",
         role: "UI/UX Designer and QA",
         organization: "CV. Karya Hidup Sentosa",
-        period: "2024-2024",
+        period: "2024 - 2024",
         status: "FULLTIME",
         jobdesc: [
             "Created and developed quality assurance standards for functional and non-functional testing of software released by the company's ICT team.",

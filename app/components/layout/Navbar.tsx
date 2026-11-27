@@ -31,7 +31,7 @@ export function Navbar() {
     return (
         <div className="fixed inset-x-0 top-0 z-50 w-full">
             <nav className={`${navbarConfig.color} px-8 md:px-12 py-6  mx-auto w-full flex items-center justify-between`}>
-                <TransitionLink to="/" aria-label="Ke halaman utama">
+                <TransitionLink to="/" aria-label="Go to home page">
                     <LogoEurecsan className="h-12 w-auto" />
                 </TransitionLink>
                 <div className="hidden gap-4 lg:flex">
@@ -44,7 +44,7 @@ export function Navbar() {
                 <div className="relative lg:hidden">
                     <button
                         type="button"
-                        aria-label="Buka menu navigasi"
+                        aria-label="Open navigation menu"
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-navigation"
                         className="block"

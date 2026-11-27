@@ -1,4 +1,4 @@
-import BIG_CLOUD from "~/assets/images/BIG_CLOUD.png";
+import BIG_CLOUD from "~/assets/images/BIG_CLOUD.webp";
 
 interface BigCloudProps {
     className?: string;

@@ -36,7 +36,7 @@ export const eurecsanServices: Record<EurecsanServiceId, EurecsanService> = {
   "ai-integration": {
     id: "ai-integration",
     label: "AI Integration",
-    title: "I bring intelegence to your business",
+    title: "I bring intelligence to your business",
     description:
       "Adding intelligence to websites and apps that already exist. I work with language models like BERT, Gemini and Groq, Regression and K-Means for prediction and segmentation and many more. A solution to support customers, monitor data and guide better business decisions.",
     details: [

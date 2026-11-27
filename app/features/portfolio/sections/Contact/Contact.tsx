@@ -1,20 +1,21 @@
 import { RailingPanel } from "~/components/illustrations/RailingPanel";
 import { RoadwaySignGrid } from "~/components/illustrations/RoadwaySignGrid";
 import { useState, memo } from "react";
-import { LogoInstagram } from "~/components/logos/LogoInstagram";
-import { LogoBehance } from "~/components/logos/LogoBehance";
-import { LogoLinkedin } from "~/components/logos/LogoLinkedin";
-import { LogoGithub } from "~/components/logos/LogoGithub";
-import { Link } from "react-router";
+import { SocialLinks } from "~/components/ui/SocialLinks";
 import { sendContactEmail, type IdeaType } from "~/lib/emailjs";
 import { FeedbackToast, type FeedbackData } from "~/components/ui/FeedbackToast";
 
+
+const SUBMIT_COOLDOWN_MS = 30_000;
 
 function ContactFormComponent() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [ideaType, setIdeaType] = useState<IdeaType>("mobile_dev");
     const [message, setMessage] = useState("");
+    // Hidden honeypot field to filter automated bots without affecting real users
+    const [honeypot, setHoneypot] = useState("");
+    const [lastSentAt, setLastSentAt] = useState<number>(0);
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [feedback, setFeedback] = useState<FeedbackData | null>(null);
@@ -51,6 +52,27 @@ function ContactFormComponent() {
         e.preventDefault();
         setFeedback(null);
 
+        // Silently drop bot submissions that fill the hidden honeypot field
+        if (honeypot.trim().length > 0) {
+            setFeedback({
+                id: Date.now(),
+                type: "success",
+                text: "Sent! I'll get back to you soon.",
+            });
+            return;
+        }
+
+        const remainingMs = SUBMIT_COOLDOWN_MS - (Date.now() - lastSentAt);
+        if (lastSentAt > 0 && remainingMs > 0) {
+            const waitSeconds = Math.ceil(remainingMs / 1000);
+            setFeedback({
+                id: Date.now(),
+                type: "error",
+                text: `Please wait ${waitSeconds}s before sending another message.`,
+            });
+            return;
+        }
+
         if (!validateForm()) return;
 
         setIsSubmitting(true);
@@ -62,6 +84,7 @@ function ContactFormComponent() {
                 message,
             });
 
+            setLastSentAt(Date.now());
             setFeedback({
                 id: Date.now(),
                 type: "success",
@@ -97,6 +120,17 @@ function ContactFormComponent() {
             onSubmit={handleSubmit}
             className='relative z-7 flex flex-col space-y-[5px] justify-start items-start w-fit'
         >
+            {/* Invisible honeypot field for basic anti-spam protection */}
+            <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+            />
             {feedback && (
                 <FeedbackToast
                     key={feedback.id}
@@ -241,20 +275,7 @@ export function Contact() {
                     </div>
                     <div className="flex flex-col items-center justify-center gap-4 pb-8">
                         <p className="text-[#B4CDD8] font-display tracking-wider">OR FIND ME ON</p>
-                        <div className="flex flex-row w-full items-center justify-center gap-4">
-                            <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                                <LogoInstagram className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                            </Link>
-                            <Link to={"https://www.behance.net/audewaputro15"} target="_blank" rel="noopener noreferrer">
-                                <LogoBehance className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                            </Link>
-                            <Link to={"https://www.linkedin.com/in/eurecsan-dewantoro"} target="_blank" rel="noopener noreferrer">
-                                <LogoLinkedin className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                            </Link>
-                            <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                                <LogoGithub className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                            </Link>
-                        </div>
+                        <SocialLinks className="flex flex-row w-full items-center justify-center gap-4" />
                     </div>
                 </section>
             </div>

@@ -1,13 +1,10 @@
 import { useState, useRef } from "react"
-import DEWA_PEACE from "~/assets/images/DEWA_PEACE.png"
+import DEWA_PEACE from "~/assets/images/DEWA_PEACE.webp"
 import ROAD_CONE_1 from "~/assets/images/ROAD_CONE_1.svg"
 import ROAD_CONE_2 from "~/assets/images/ROAD_CONE_2.svg"
 import ROAD_CONE_3 from "~/assets/images/ROAD_CONE_3.svg"
 import ROAD_CONE_4 from "~/assets/images/ROAD_CONE_4.svg"
-import { LogoInstagram } from "~/components/logos/LogoInstagram"
-import { LogoBehance } from "~/components/logos/LogoBehance"
-import { LogoLinkedin } from "~/components/logos/LogoLinkedin"
-import { LogoGithub } from "~/components/logos/LogoGithub"
+import { SocialLinks } from "~/components/ui/SocialLinks"
 import { SiArrowRight } from '@sargamicons/react/line';
 import { RailingPanel } from "~/components/illustrations/RailingPanel"
 import { RoadwaySignCard } from "~/components/ui/RoadwaySignCard"
@@ -122,24 +119,16 @@ export function About() {
                     </div>
                 </section>
                 <div className="flex flex-row w-full items-center justify-center gap-4 py-4 md:py-24">
-                    <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                        <LogoInstagram className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                    </Link>
-                    <Link to={"https://www.behance.net/audewaputro15"} target="_blank" rel="noopener noreferrer">
-                        <LogoBehance className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                    </Link>
-                    <Link to={"https://www.linkedin.com/in/eurecsan-dewantoro"} target="_blank" rel="noopener noreferrer">
-                        <LogoLinkedin className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                    </Link>
-                    <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                        <LogoGithub className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                    </Link>
-                    <button className="cursor-pointer  gap-2 items-center px-4 py-2 bg-[#5EC3F0] text-white font-display text-lg rounded-xl hover:bg-[#009DD6] transition-colors">
-                        <a href="/CV_EURECSAN.pdf" target="_blank" rel="noopener noreferrer" className="flex flex-row gap-2 items-center">
-                            <SiFileDownload className="text-2xl" />
-                            Download CV
-                        </a>
-                    </button>
+                    <SocialLinks className="flex flex-row items-center gap-4" />
+                    <a
+                        href="/CV_EURECSAN.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 bg-[#5EC3F0] text-white font-display text-lg rounded-xl hover:bg-[#009DD6] transition-colors"
+                    >
+                        <SiFileDownload className="text-2xl" />
+                        Download CV
+                    </a>
                 </div>
                 
                 <section className="w-full relative mb-8 mt-24 md:mt-0">

@@ -22,6 +22,6 @@ export const eurecsanAchievements: EurecsanAchievementProps[] = [
         title: "3rd Place Winner - Scientific Papers UNY Scientific Fair (UNYSEF) #14 2025",
         organization: "UKM Penelitian UNY",
         category: "BIG THREE",
-        description: "Built a composter bin with IoT sensors and a mobile app to colaborate in managing waste and composting process, promoting sustainable practices and reducing environmental impact.",
+        description: "Built a composter bin with IoT sensors and a mobile app to collaborate in managing waste and composting process, promoting sustainable practices and reducing environmental impact.",
     },
 ];

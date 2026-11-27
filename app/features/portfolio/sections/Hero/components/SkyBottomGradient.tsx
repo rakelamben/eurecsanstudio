@@ -1,4 +1,4 @@
-import BOTTOM_SKY_GRADIENT from "~/assets/effects/BOTTOM_SKY_GRADIENT.png"
+import BOTTOM_SKY_GRADIENT from "~/assets/effects/BOTTOM_SKY_GRADIENT.webp";
 
 export function SkyBottomGradient() {
     return (

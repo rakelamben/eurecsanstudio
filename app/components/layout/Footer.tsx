@@ -1,10 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { LogoInstagram } from "~/components/logos/LogoInstagram";
-import { LogoBehance } from "~/components/logos/LogoBehance";
-import { LogoLinkedin } from "~/components/logos/LogoLinkedin";
-import { LogoGithub } from "~/components/logos/LogoGithub";
-import { SiMail, SiPin, SiCopy, SiCheck } from '@sargamicons/react/line';
+import { SiMail, SiPin, SiCopy, SiCheck } from "@sargamicons/react/line";
+import { SocialLinks } from "~/components/ui/SocialLinks";
 
 
 const EMAIL = "audewaputro15@gmail.com";
@@ -34,23 +30,10 @@ export function Footer() {
             <div className="max-w-[962px] mx-auto flex flex-col space-y-10 mb-36 px-8 lg:px-0">
                 <div className="flex flex-col space-y-4 w-full">
                     <p className="text-lg">GOT SOMETHING IN MIND?</p>
-                    <p className="font-display text-[4rem] sm:text[5rem] md:text-[8rem] leading-none">GET IN TOUCH</p>
+                    <p className="font-display text-[4rem] sm:text-[5rem] md:text-[8rem] leading-none">GET IN TOUCH</p>
                 </div>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 w-full">
-                    <div className="flex flex-row w-full items-center justify-start gap-4">
-                        <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                            <LogoInstagram className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                        </Link>
-                        <Link to={"https://www.behance.net/audewaputro15"} target="_blank" rel="noopener noreferrer">
-                            <LogoBehance className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                        </Link>
-                        <Link to={"https://www.linkedin.com/in/eurecsan-dewantoro"} target="_blank" rel="noopener noreferrer">
-                            <LogoLinkedin className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                        </Link>
-                        <Link to={"https://github.com/rakelamben"} target="_blank" rel="noopener noreferrer">
-                            <LogoGithub className="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors" />
-                        </Link>
-                    </div>
+                    <SocialLinks className="flex flex-row w-full items-center justify-start gap-4" />
                     <div className="flex flex-col gap-1">
                         <div className="flex flex-row w-fit items-center">
                             <a

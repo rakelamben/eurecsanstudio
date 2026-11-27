@@ -63,7 +63,7 @@ export const eurecsanProjects: EurecsanProjectsProps[] = [
                 urlView: {"type": "prototype", "url": "https://gerdhero-landing.vercel.app/"}
             },
             {
-                "title": "Blue Wash Qestionnaire",
+                "title": "Blue Wash Questionnaire",
                 "status": "Design",
                 "year": "2026",
                 "description": "A companion app for tracking GERD symptoms and providing AI-powered medical recommendations.",
