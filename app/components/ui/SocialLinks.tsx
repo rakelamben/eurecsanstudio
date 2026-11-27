@@ -37,7 +37,7 @@ interface SocialLinksProps {
 
 export function SocialLinks({
   className = "flex flex-row items-center gap-4",
-  iconClassName = "aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors",
+  iconClassName = "aspect-square max-w-[36px]  transition-colors",
 }: SocialLinksProps) {
   return (
     <div className={className}>

@@ -1,5 +1,6 @@
 import { useState, useRef } from "react"
 import DEWA_PEACE from "~/assets/images/DEWA_PEACE.webp"
+import DEWA_VIDEO_PEACE from "~/assets/video/eurecsan.mp4"
 import ROAD_CONE_1 from "~/assets/images/ROAD_CONE_1.svg"
 import ROAD_CONE_2 from "~/assets/images/ROAD_CONE_2.svg"
 import ROAD_CONE_3 from "~/assets/images/ROAD_CONE_3.svg"
@@ -27,6 +28,7 @@ import {
 import FLUTTER_LOGO from '~/assets/logos/FLUTTER_LOGO.png'
 import REACTNATIVE_LOGO from '~/assets/logos/REACTNATIVE_LOGO.webp'
 import { ScrollTrigger, gsap, useGSAP } from "~/lib/gsap"
+import { TransitionLink } from "~/components/layout/PageTransition";
 
 
 
@@ -118,25 +120,25 @@ export function About() {
                         </div>
                     </div>
                 </section>
-                <div className="flex flex-row w-full items-center justify-center gap-4 py-4 md:py-24">
-                    <SocialLinks className="flex flex-row items-center gap-4" />
+                <div className="flex flex-col sm:flex-row w-full items-center justify-center gap-4 py-4 md:py-24 ">
+                    <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row items-center gap-4" />
                     <a
                         href="/CV_EURECSAN.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 bg-[#5EC3F0] text-white font-display text-lg rounded-xl hover:bg-[#009DD6] transition-colors"
+                        className="cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 bg-(--brand-blue) text-white font-display text-lg rounded-sm outline-2 -outline-offset-4 outline-white transition-colors"
                     >
                         <SiFileDownload className="text-2xl" />
                         Download CV
                     </a>
                 </div>
-                
+                <div className="h-24 md:h-42"></div>
                 <section className="w-full relative mb-8 mt-24 md:mt-0">
-                    <div className="flex flex-col md:flex-row space-x-12 max-w-[962px] mx-auto px-8">
-                        <span className="font-display text-6xl mb-4 md:mb-0">Hi, I'm Eurecsan</span>
+                    <div className="flex flex-col md:flex-row space-x-12 max-w-screen-lg mx-auto px-8">
+                        <span className="font-display text-6xl mb-4 md:mb-0 text-black">Hi, I'm Eurecsan</span>
                         <div className="flex flex-col space-y-4">
-                            <p className="text-2xl font-display">I'm a designer and fullstack developer based in Yogyakarta, Indonesia</p>
-                            <div className="flex flex-col space-y-2">
+                            <p className="text-2xl font-display text-black">I'm a designer and fullstack developer based in Yogyakarta, Indonesia</p>
+                            <div className="flex flex-col space-y-2 text-black/70 font-medium">
                                 <p className="text-lg">
                                     I’m a final year Information Technology student, and I haven’t taken on professional clients yet. What I have is a growing body of project work from university. Each one taught me something about turning a rough problem into a working product, and I’m ready to apply that on real projects.
                                 </p>
@@ -150,16 +152,23 @@ export function About() {
                 </section>
                 <div className="h-24 md:h-42"></div>
                 <section className="w-full relative mb-8">
-                    <div className="max-w-[962px] mx-auto mb-12 px-8">
+                    <div className="max-w-screen-xl mx-auto mb-12 px-8">
                         <div className="flex flex-row justify-between items-center">
-                            <p className="text-md opacity-50">WHAT I DO</p>
+                            <p className="text-md font-medium text-black/70">WHAT I DO</p>
+                            
                             <div className="flex flex-row gap-2 items-center">
-                                <p className="text-md font-bold">SEE MY WORKS</p>
+                                <TransitionLink
+                                    key={"/works"}
+                                    to={"/works"}
+                                    className="text-md font-bold underline"
+                                >
+                                    SEE MY WORKS
+                                </TransitionLink>
                                 <SiArrowRight />
                             </div>
                         </div>
                     </div>
-                    <div className="relative max-w-[962px] mx-auto z-10">
+                    <div className="relative max-w-screen-xl mx-auto z-10">
                         <div className="flex flex-col lg:flex-row justify-between">
                             {eurecsanServiceCards.map((service) => (
                                 <RoadwaySignCard
@@ -178,7 +187,7 @@ export function About() {
                 </section>
                 <div className="h-52"></div>
                 <section className="w-full relative">
-                    <div className="max-w-[962px] mx-auto mb-32 lg:mb-8 px-8 lg:px-0">
+                    <div className="max-w-screen-xl mx-auto mb-32 lg:mb-8 px-8 lg:px-0">
                         <div className="flex flex-col md:flex-row justify-between items-center">
                             <p className="text-md opacity-50">EXPERIENCE & ACHIEVEMENT</p>
                             <div className="flex flex-row gap-2 items-center">
@@ -187,7 +196,7 @@ export function About() {
                             </div>
                         </div>
                     </div>
-                    <div className="hidden lg:block relative mx-auto h-fit max-w-[962px]">
+                    <div className="hidden lg:block relative mx-auto h-fit max-w-screen-xl">
                         <div className=" flex flex-row absolute bottom-8 items-baseline left-1/2 -translate-x-1/2 z-2 gap-0 [transform:translateZ(0)] contain-paint">
                             <ExperienceBasket className="max-h-[220px] w-auto pointer-events-none" />
                             <AchievementBasket className="max-h-[228px] w-auto pointer-events-none" />
@@ -210,7 +219,7 @@ export function About() {
                         </div>
                         <StoreBackground className="aspect-[1067/468] w-full h-auto" />
                     </div>
-                    <div className="lg:hidden mx-auto h-fit px-2 sm:px-8 max-w-[962px] [transform:translateZ(0)]">
+                    <div className="lg:hidden mx-auto h-fit px-2 sm:px-8 max-w-screen-xl [transform:translateZ(0)]">
                         <div className="rounded-[2rem]  bg-[linear-gradient(180deg,#E7F8FF_calc(50%_-_4rem),#D0E6EF_calc(50%_-_4rem))] flex flex-col gap-20">
                             <div className="relative w-fit mx-auto">
                                 <ExperienceBasket className="relative max-h-[220px] w-auto z-2 pointer-events-none" />
@@ -237,7 +246,7 @@ export function About() {
                         </div>
                     </div>
                 </section>
-                <div className="h-42"></div>
+                <div className="h-24 md:h-42"></div>
                 <Footer />
             </div>
             <Dialog

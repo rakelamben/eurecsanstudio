@@ -150,7 +150,7 @@ function ContactFormComponent() {
                 <div className="flex flex-col sm:flex-row gap-8">
                     <div className="flex flex-col gap-6">
                         <div className="flex flex-col gap-4">
-                            <label htmlFor="contact-name" className="inline-block bg-(--brand-yellow) text-black font-display font-bold text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
+                            <label htmlFor="contact-name" className="inline-block bg-(--brand-yellow) text-black font-display text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
                                 YOUR NAME
                             </label>
                             <input
@@ -164,7 +164,7 @@ function ContactFormComponent() {
                             />
                         </div>
                         <div className="flex flex-col gap-4">
-                            <label htmlFor="contact-email" className="inline-block bg-(--brand-yellow) text-black font-display font-bold text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
+                            <label htmlFor="contact-email" className="inline-block bg-(--brand-yellow) text-black font-display text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
                                 YOUR EMAIL
                             </label>
                             <input
@@ -180,7 +180,7 @@ function ContactFormComponent() {
                     </div>
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col items-start md:flex-row md:items-center md:justify-between gap-2">
-                            <span className="h-fit inline-block bg-(--brand-yellow) text-black font-display font-bold text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
+                            <span className="h-fit inline-block bg-(--brand-yellow) text-black font-display text-sm px-2.5 py-1 rounded shadow-xs tracking-widest w-fit">
                                 YOUR IDEA
                             </span>
                             <div className="inline-flex rounded-lg bg-black/40 p-1 border border-white/30 shadow-inner w-fit">
@@ -190,7 +190,7 @@ function ContactFormComponent() {
                                     disabled={isSubmitting}
                                     className={`cursor-pointer px-3 py-1 rounded-md font-display text-xs md:text-sm tracking-wider uppercase transition-all ${
                                         ideaType === "mobile_dev"
-                                            ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
+                                            ? "bg-(--brand-yellow) text-black shadow ring-1 ring-white"
                                             : "text-white/80 hover:text-white hover:bg-white/10"
                                     } disabled:opacity-50`}
                                 >
@@ -202,7 +202,7 @@ function ContactFormComponent() {
                                     disabled={isSubmitting}
                                     className={`cursor-pointer px-3 py-1 rounded-md font-display text-xs md:text-sm tracking-wider uppercase transition-all ${
                                         ideaType === "website_dev"
-                                            ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
+                                            ? "bg-(--brand-yellow) text-black shadow ring-1 ring-white"
                                             : "text-white/80 hover:text-white hover:bg-white/10"
                                     } disabled:opacity-50`}
                                 >
@@ -214,7 +214,7 @@ function ContactFormComponent() {
                                     disabled={isSubmitting}
                                     className={`cursor-pointer px-3 py-1 rounded-md font-display text-xs md:text-sm tracking-wider uppercase transition-all ${
                                         ideaType === "ai_integration"
-                                            ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
+                                            ? "bg-(--brand-yellow) text-black shadow ring-1 ring-white"
                                             : "text-white/80 hover:text-white hover:bg-white/10"
                                     } disabled:opacity-50`}
                                 >
@@ -243,7 +243,7 @@ function ContactFormComponent() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="text-(--brand-yellow) font-display tracking-wider cursor-pointer text-md w-fit hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-bold"
+                        className="text-(--brand-yellow) font-display tracking-wider cursor-pointer text-md w-fit hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
                     </button>
@@ -263,7 +263,7 @@ export function Contact() {
                     <div className="mt-8 text-center flex flex-col w-full">
                         <p className="font-display text-[clamp(4rem,7vw,8rem)] text-[#B4CDD8] leading-none">GET IN TOUCH</p>
                     </div>
-                    <div className="w-full relative mb-8 -mt-10">
+                    <div className="w-full relative mb-8">
                         <div className="flex flex-col items-center max-w-[min(92vw,620px)] mx-auto gap-4 z-10 relative">
                             <ContactForm />
                             <RoadwaySignGrid className="relative z-5 -mt-10" />
@@ -275,7 +275,7 @@ export function Contact() {
                     </div>
                     <div className="flex flex-col items-center justify-center gap-4 pb-8">
                         <p className="text-[#B4CDD8] font-display tracking-wider">OR FIND ME ON</p>
-                        <SocialLinks className="flex flex-row w-full items-center justify-center gap-4" />
+                        <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row w-full items-center justify-center gap-4" />
                     </div>
                 </section>
             </div>

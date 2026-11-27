@@ -24,7 +24,7 @@ export function meta({}: Route.MetaArgs) {
 
 export const handle: RouteHandle = {
   navbar: {
-    color: "text-(--brand-red)",
+    color: "text-(--brand-blue)",
   },
 };
 

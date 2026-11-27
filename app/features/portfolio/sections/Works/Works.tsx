@@ -4,6 +4,7 @@ import { type Project } from "~/data/projects";
 import { CardHoverBorder } from "~/components/ui/CardHoverBorder";
 import { Footer } from "~/components/layout/Footer";
 import { Dialog } from "~/components/ui/Dialog";
+import { SelectDropdown, type SelectOption } from "~/components/ui/SelectDropdown";
 import { SiNorthEastEscape } from '@sargamicons/react/fill';
 import { gsap, useGSAP } from "~/lib/gsap";
 
@@ -15,7 +16,7 @@ export function Works() {
     const [hoveredCard, setHoveredCard] = useState<{
         element: HTMLElement | null;
         borderColor: string;
-        bgColor:string;
+        bgColor: string;
         text: string;
     }>({
         element: null,
@@ -46,7 +47,7 @@ export function Works() {
             hoverExitTimeout.current = null;
         }
 
-        setHoveredCard({ element, borderColor, text, bgColor});
+        setHoveredCard({ element, borderColor, text, bgColor });
     };
 
     const handleCardMouseLeave = () => {
@@ -73,6 +74,11 @@ export function Works() {
         (total, project) => total + project.content.length,
         0,
     );
+    const workFilterOptions: SelectOption<"all" | "software_dev" | "ai_ml_integration">[] = [
+        { value: "all", label: "ALL", count: sumOfProject },
+        { value: "software_dev", label: "SOFTWARE DEV", count: eurecsanProjects[0].content.length },
+        { value: "ai_ml_integration", label: "AI/ML INTEGRATION", count: eurecsanProjects[1].content.length },
+    ];
     const filteredProjects = eurecsanProjects.filter(
         (project) =>
             project.content.length > 0 &&
@@ -90,7 +96,7 @@ export function Works() {
                 ease: "power4.out",
             });
         },
-        { dependencies: [worksType]},
+        { dependencies: [worksType] },
     );
 
     return (
@@ -106,44 +112,34 @@ export function Works() {
                     <div className="mt-8 text-center flex flex-col w-full">
                         <p className="font-display text-[clamp(4rem,7vw,8rem)] text-[#B4CDD8] leading-none">My Works</p>
                     </div>
-                    <div className="inline-flex rounded-lg bg-[#77909B] p-1 border border-white/30 shadow-inner w-fit">
-                        <button
-                            type="button"
-                            onClick={() => setWorksType("all")}
-                            className={`cursor-pointer px-3 py-1 rounded-md font-display text-lg tracking-wider uppercase transition-all ${worksType === "all"
-                                ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
-                                : "text-white/80 hover:text-white hover:bg-white/10"
-                                } disabled:opacity-50`}
-                        >
-                            ALL <span>({sumOfProject})</span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setWorksType("software_dev")}
-                            className={`cursor-pointer px-3 py-1 rounded-md font-display text-lg tracking-wider uppercase transition-all ${worksType === "software_dev"
-                                ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
-                                : "text-white/80 hover:text-white hover:bg-white/10"
-                                } disabled:opacity-50`}
-                        >
-                            SOFTWARE DEV <span>({eurecsanProjects[0].content.length})</span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setWorksType("ai_ml_integration")}
-                            className={`cursor-pointer px-3 py-1 rounded-md font-display text-lg tracking-wider uppercase transition-all ${worksType === "ai_ml_integration"
-                                ? "bg-(--brand-yellow) text-black font-bold shadow ring-1 ring-white"
-                                : "text-white/80 hover:text-white hover:bg-white/10"
-                                } disabled:opacity-50`}
-                        >
-                            AI/ML INTEGRATION <span>({eurecsanProjects[1].content.length})</span>
-                        </button>
+                    <div className="hidden sm:inline-flex rounded-sm bg-(--brand-blue) p-1 border border-white/30 shadow-inner w-fit">
+                        {workFilterOptions.map((option) => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                onClick={() => setWorksType(option.value)}
+                                className={`cursor-pointer px-3 py-1 rounded-sm font-display text-lg tracking-wider uppercase transition-all ${worksType === option.value
+                                    ? "bg-(--brand-yellow) text-black shadow ring-1 ring-white"
+                                    : "text-white/80 hover:text-white hover:bg-white/10"
+                                    } disabled:opacity-50`}
+                            >
+                                {option.label} <span>({option.count})</span>
+                            </button>
+                        ))}
                     </div>
+                    <SelectDropdown
+                        options={workFilterOptions}
+                        value={worksType}
+                        onChange={setWorksType}
+                        ariaLabel="Filter works category"
+                        className="sm:hidden"
+                    />
                 </div>
-                <div className="w-full px-12 ">
+                <div className="w-full px-0 ">
 
                     <div
                         ref={emptyRef}
-                        className="max-w-screen-2xl mx-auto w-full bg-[#EEEEEE] flex flex-col items-start mt-8"
+                        className="max-w-screen-xl mx-auto w-full bg-(--brand-blue)/5 flex flex-col items-start mt-8"
 
                     >
                         {filteredProjects.length === 0 ? (
@@ -152,45 +148,45 @@ export function Works() {
                             </div>
                         ) : (
                             filteredProjects.map((project) => (
-                                    <div key={project.type} className="pb-8">
-                                        <div className="flex flex-row w-fit">
-                                            <div className="px-2 bg-(--brand-black) text-white font-display font-bold ring-2 ring-inset ring-white">P</div>
-                                            <p className="font-display px-2 bg-(--brand-yellow)">{project.type}</p>
-                                        </div>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-5 grid-flow-row w-full px-4 pb-4">
-                                            {project.content.map((item) => {
-                                                const cardNumber = ++itemCount;
-                                                const badgeColor = colors[(cardNumber - 1) % colors.length];
-
-                                                return (
-                                                    <div key={`${project.type}-${item.title}-${cardNumber}`} className={`cursor-pointer p-2 ${item.highlight ? 'lg:row-span-2 md:col-span-2' : ""}`}
-                                                        onMouseEnter={(event) => handleCardMouseEnter(
-                                                            event.currentTarget,
-                                                            badgeColor.border,
-                                                            item.description,
-                                                            badgeColor.badge
-                                                        )}
-                                                        onMouseLeave={handleCardMouseLeave}
-                                                        onClick={() => handleCardClick(item)}
-                                                    >
-                                                        <div className="aspect-[16/10] w-full bg-white overflow-hidden rounded-sm relative">
-                                                            <div className={`absolute flex justify-center font-display z-4 w-10 h-10 text-white ${badgeColor.badge}`} style={{ "clipPath": "polygon(176% -14%, 9% -20%, 215% -10%, -5px 102%, -16% 0%)" }}>
-                                                                <p>{"# " + cardNumber}</p>
-                                                            </div>
-                                                            <img className="w-full z-1 h-full object-cover" decoding="async" src={"/thumbnail" + item.thumbnail} alt={"thumbnail-" + item.title.replace(" ", "")} />
-                                                        </div>
-                                                        <p className="font-display text-2xl mt-3">{item.title}</p>
-                                                        <p className="text-sm text-(--brand-black)/60">{item.description}</p>
-                                                    </div>
-                                                )
-                                            })}
-                                        </div>
+                                <div key={project.type} className="pb-8">
+                                    <div className="flex flex-row w-fit">
+                                        <div className="px-2 bg-(--brand-black) text-white font-display font-bold ring-2 ring-inset ring-white">P</div>
+                                        <p className="font-display px-2 bg-(--brand-yellow)">{project.type}</p>
                                     </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-5 grid-flow-row w-full px-4 pb-4">
+                                        {project.content.map((item) => {
+                                            const cardNumber = ++itemCount;
+                                            const badgeColor = colors[(cardNumber - 1) % colors.length];
+
+                                            return (
+                                                <div key={`${project.type}-${item.title}-${cardNumber}`} className={`cursor-pointer p-2 ${item.highlight ? 'lg:row-span-2 md:col-span-2' : ""}`}
+                                                    onMouseEnter={(event) => handleCardMouseEnter(
+                                                        event.currentTarget,
+                                                        badgeColor.border,
+                                                        item.description,
+                                                        badgeColor.badge
+                                                    )}
+                                                    onMouseLeave={handleCardMouseLeave}
+                                                    onClick={() => handleCardClick(item)}
+                                                >
+                                                    <div className="aspect-[16/10] w-full bg-white overflow-hidden rounded-sm relative">
+                                                        <div className={`absolute flex justify-center font-display z-4 w-10 h-10 text-white ${badgeColor.badge}`} style={{ "clipPath": "polygon(176% -14%, 9% -20%, 215% -10%, -5px 102%, -16% 0%)" }}>
+                                                            <p>{"# " + cardNumber}</p>
+                                                        </div>
+                                                        <img className="w-full z-1 h-full object-cover" decoding="async" src={"/thumbnail" + item.thumbnail} alt={"thumbnail-" + item.title.replace(" ", "")} />
+                                                    </div>
+                                                    <p className="font-display text-2xl mt-3">{item.title}</p>
+                                                    <p className="text-sm text-(--brand-black)/60">{item.description}</p>
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
                             ))
                         )}
                     </div>
                 </div>
-                <div className="h-42"></div>
+                <div className="h-32"></div>
                 <Footer />
             </section>
             <Dialog
@@ -209,45 +205,58 @@ export function Works() {
                     )}
                 </div>
                 <div className="flex flex-col bg-(--brand-white) px-6 py-8">
-                    <div className="grid grid-cols-5 gap-12 w-full">
-                        <div className="w-full col-span-3">
+                    <div className="flex flex-col md:flex-row gap-8 w-full">
+                        <div className="w-full flex-3">
                             <h1 className="text-4xl font-display text-(--brand-black)">{projectOpen?.title}</h1>
-                            <p className="text-(--brand-black)/70 mb-6">{projectOpen?.description}</p>
+                            <p className="text-(--brand-black)/70 font-medium mb-4">{projectOpen?.description}</p>
+                            <div className="flex flex-row items-center gap-2 mb-4">
+                                <div className="flex flex-row w-fit">
+                                    <div className="px-2 bg-(--brand-black) text-white font-display font-bold ring-2 ring-inset ring-white">S</div>
+                                    <p className="font-display px-2 bg-(--brand-yellow)">{projectOpen?.status}</p>
+                                </div>
+                                <div className="flex flex-row w-fit">
+                                    <div className="px-2 bg-(--brand-black) text-white font-display font-bold ring-2 ring-inset ring-white">Y</div>
+                                    <p className="font-display px-2 bg-(--brand-red) text-white">{projectOpen?.year}</p>
+                                </div>
+                            </div>
 
-                            <p className="mb-2 font-semibold text-(--brand-black)">How It Works</p>
-                            <table className="w-full text-left border-collapse">
+                            <p className="mb-2 text-sm text-(--brand-black)/50 uppercase">How It Works</p>
+                            <table className="w-full text-left border-collapse rounded-md overflow-hidden">
                                 <thead>
-                                    <tr className=" bg-(--brand-black)/5 w-fit">
-                                        <th className="font-medium px-2 py-2">
+                                    <tr className="bg-slate-200 font-display tracking-wider uppercase ">
+                                        <th className="font-medium py-2.5 px-4 border-r-2 border-white/20">
                                             Process
                                         </th>
-                                        <th className="font-medium px-2 py-2 ">
+                                        <th className="py-2.5 px-4 font-medium">
                                             Description
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-dashed divide-white/25">
+                                <tbody className="divide-y divide-dashed divide-white/25 text-xs md:text-sm">
                                     {projectOpen?.howItWorks.map((item, idx) => (
-                                        <tr key={`${item.title}-${idx}`} className="w-fit">
-                                            <td className="text-(--brand-black)/70 px-4 py-2 text-left">{item.title}</td>
-                                            <td className="text-(--brand-black)/70 px-4 py-2">{item.description}</td>
+                                        <tr key={item.title}
+                                            className={`transition-colors ${
+                                                idx % 2 === 0 ? "bg-slate-100" : "transparent"
+                                            } hover:bg-[#067a43]/80`}>
+                                            <td className="py-3.5 px-4 border-r border-dashed border-white/25 align-top">{item.title}</td>
+                                            <td className="py-3.5 px-4 border-r border-dashed border-white/25 align-top">{item.description}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
                         </div>
-                        <div className="w-full col-span-2">
+                        <div className="w-full col-span-2 flex-2">
 
                             <a
                                 href={projectOpen?.urlView.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 bg-black text-white font-display text-lg rounded-xl hover:bg-[#009DD6] transition-colors whitespace-nowrap"
+                                className="w-full cursor-pointer inline-flex flex-row gap-2 items-center px-4 py-2 rounded-sm bg-slate-950 text-white font-display text-lg outline-2 -outline-offset-5 outline-white hover:bg-[#009DD6] transition-colors whitespace-nowrap"
                             >
-                                <SiNorthEastEscape className="text-2xl"/>
+                                <SiNorthEastEscape className="text-2xl" />
                                 {projectOpen?.urlView.type == "release" ? (
                                     "Open Site"
-                                ): (
+                                ) : (
                                     "Open Prototype"
                                 )}
                             </a>
@@ -255,7 +264,7 @@ export function Works() {
                             <p className="mt-6 mb-2 font-semibold text-(--brand-black)">Build With</p>
                             <div className="flex flex-row gap-2 flex-wrap">
                                 {projectOpen?.builtWith.map((item, idx) => (
-                                    <div key={`${item}-${idx}`} className="px-3 py-1 font-medium bg-(--brand-black)/5 rounded-md whitespace-nowrap">{item}</div>
+                                    <div key={`${item}-${idx}`} className="px-3 py-2 outline-2 -outline-offset-5 outline-white font-medium bg-slate-200 whitespace-nowrap">{item}</div>
                                 ))}
                             </div>
                         </div>

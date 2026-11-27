@@ -30,7 +30,6 @@ export type EurecsanProjectsProps = {
 export const eurecsanProjects: EurecsanProjectsProps[] = [
     {
         "title": "software dev",
-        
         "type": "software_dev",
         "content": [
             {
@@ -39,7 +38,7 @@ export const eurecsanProjects: EurecsanProjectsProps[] = [
                 "year": "2026",
                 "description": "A companion app for tracking GERD symptoms and providing AI-powered medical recommendations.",
                 "highlight": true,
-                "thumbnail": "/bluewashing.webp",
+                "thumbnail": "/gerdhero.webp",
                 "howItWorks": [
                     { "title": "Collect Data", "description": "Alice"},
                 ],
