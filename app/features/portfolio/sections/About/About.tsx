@@ -121,7 +121,7 @@ export function About() {
                     </div>
                 </section>
                 <div className="flex flex-col sm:flex-row w-full items-center justify-center gap-4 py-4 md:py-24 ">
-                    <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row items-center gap-4" />
+                    <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row items-center gap-4 max-w-[36px] " />
                     <a
                         href="/CV_EURECSAN.pdf"
                         target="_blank"

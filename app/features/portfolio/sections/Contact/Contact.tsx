@@ -275,7 +275,7 @@ export function Contact() {
                     </div>
                     <div className="flex flex-col items-center justify-center gap-4 pb-8">
                         <p className="text-[#B4CDD8] font-display tracking-wider">OR FIND ME ON</p>
-                        <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0]" className="flex flex-row w-full items-center justify-center gap-4" />
+                        <SocialLinks iconClassName="text-[#B4CDD8] hover:text-[#5EC3F0] max-w-[36px] " className="flex flex-row w-full items-center justify-center gap-4" />
                     </div>
                 </section>
             </div>

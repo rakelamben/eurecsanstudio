@@ -51,7 +51,7 @@ export function Footer() {
             <div className="w-full bg-(--brand-blue) flex-1 text-white">
                 <div className="max-w-screen-xl mx-auto flex flex-col py-8 px-8 lg:px-0">
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-3 w-full">
-                        <SocialLinks iconClassName="text-[#5EC3F0] hover:text-[#B4CDD8]" className="flex flex-row w-full items-center justify-start gap-4" />
+                        <SocialLinks iconClassName="text-[#5EC3F0] hover:text-[#B4CDD8] max-w-[36px] " className="flex flex-row w-full items-center justify-start gap-4" />
                         <div className="flex flex-col gap-1">
                             <div className="flex flex-row w-fit items-center">
                                 <a

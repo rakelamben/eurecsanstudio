@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { gsap, ScrollSmoother } from "~/lib/gsap";
 import { TransitionLink } from "~/components/layout/PageTransition";
 import { SocialLinks } from "~/components/ui/SocialLinks";
+import { LogoEurecsan } from "../logos/LogoEurecsan";
 
 export interface NavItem {
   label: string;
@@ -198,11 +199,8 @@ export function MobileNavDrawer({
         className="fixed top-0 right-0 z-[70] h-dvh w-[calc(100vw-88px)] bg-white border-l-3 border-black flex flex-col justify-between px-6 py-8 lg:hidden will-change-transform"
       >
         <div className="flex flex-col gap-6">
-          <div className="pb-3">
-            <span className="font-display text-sm tracking-widest uppercase text-black/45">
-              EURECSAN
-            </span>
-          </div>
+
+          <LogoEurecsan className="text-(--brand-blue) w-42" />
 
           <nav className="flex flex-col gap-2" aria-label="Mobile links">
             {drawerItems.map((menu) => (
@@ -211,10 +209,9 @@ export function MobileNavDrawer({
                 to={menu.to}
                 onClick={() => onCloseRef.current()}
                 className={({ isActive }) =>
-                  `mobile-drawer-link font-display text-3xl tracking-wider uppercase px-4 py-2.5 rounded-lg transition-colors duration-200 ${
-                    isActive
-                      ? "bg-[#009DD6] text-white"
-                      : "text-black hover:bg-[#009DD6]/10 hover:text-[#009DD6]"
+                  `mobile-drawer-link font-display text-3xl tracking-wider leading-none uppercase px-4 py-2.5 rounded-sm transition-colors duration-200 ${isActive
+                    ? "bg-[#009DD6] text-white"
+                    : "text-black hover:bg-[#009DD6]/10 hover:text-[#009DD6]"
                   }`
                 }
               >
@@ -225,12 +222,12 @@ export function MobileNavDrawer({
         </div>
 
         <div className="pt-5 flex flex-col gap-3">
-          <span className="font-display text-md tracking-widest uppercase text-black/45">
+          <p className="font-display text-2xl uppercase text-black/45">
             Find Me On
-          </span>
+          </p>
           <SocialLinks
-            className="flex flex-row items-center gap-3"
-            iconClassName="aspect-square max-w-[36px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors"
+            className="flex flex-row items-center gap-3 justify-start"
+            iconClassName="aspect-square max-w-[48px] text-[#B4CDD8] hover:text-[#5EC3F0] transition-colors"
           />
         </div>
       </aside>
